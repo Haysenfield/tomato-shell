@@ -2,6 +2,7 @@ package com.minis.tomatoshell.ui
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.ContextWrapper
 import android.os.SystemClock
 import android.view.WindowManager
@@ -27,10 +28,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ShortNavigationBar
-import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -202,6 +203,24 @@ fun TomatoShellApp(
         message = "已加入书架"
     }
 
+    fun shareCurrent() {
+        val session = activeSession ?: return
+        val url = session.currentUrl.ifBlank { Fanqie.HOME }
+        val title = session.bookTitle ?: session.title
+        val text = if (title.isBlank()) url else "$title $url"
+        runCatching {
+            context.startActivity(
+                Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    },
+                    "分享到",
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+    }
+
     BackHandler(
         enabled = readerMode || tab != 1 || webCanGoBack,
     ) {
@@ -219,25 +238,16 @@ fun TomatoShellApp(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (!readerMode) {
-                Box(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 ) {
-                    ShortNavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        windowInsets = WindowInsets(0, 0, 0, 0),
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(30.dp)),
-                    ) {
-                        navItems.forEachIndexed { index, item ->
-                            ShortNavigationBarItem(
-                                selected = tab == index,
-                                onClick = { tab = index },
-                                icon = { Icon(item.icon, contentDescription = item.label) },
-                                label = { Text(item.label) },
-                            )
-                        }
+                    navItems.forEachIndexed { index, item ->
+                        NavigationBarItem(
+                            selected = tab == index,
+                            onClick = { tab = index },
+                            icon = { Icon(item.icon, contentDescription = item.label) },
+                            label = { Text(item.label) },
+                        )
                     }
                 }
             }
@@ -316,6 +326,7 @@ fun TomatoShellApp(
                         }
                     },
                     onBookmark = { bookmarkCurrent() },
+                    onShare = { shareCurrent() },
                 )
             }
         }

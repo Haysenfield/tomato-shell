@@ -60,6 +60,8 @@ object Fanqie {
     }
 
     fun bookPageUrl(bookId: String) = "https://fanqienovel.com/page/$bookId"
+
+    fun readerUrl(itemId: String) = "https://fanqienovel.com/reader/$itemId"
 }
 
 /**
@@ -206,10 +208,11 @@ class WebSession(context: Context) {
         val js = """
             (function(){
               try{
-                var p=window.__INITIAL_STATE__;
-                p=p&&p.page;
-                if(!p)return '';
-                return (p.bookId||'')+'|'+(p.bookName||'');
+                var s=window.__INITIAL_STATE__;
+                if(!s)return '';
+                var p=s.page||{};
+                var c=(s.reader&&s.reader.chapterData)||{};
+                return (p.bookId||c.bookId||'')+'|'+(p.bookName||c.bookName||'');
               }catch(e){return '';}
             })();
         """.trimIndent()
