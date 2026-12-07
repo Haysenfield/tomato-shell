@@ -58,42 +58,42 @@ class AppPrefs(context: Context) {
     var keepScreenOn by mutableStateOf(sp.getBoolean(KEY_KEEP_ON, true))
         private set
 
-    fun setThemeMode(value: Int) {
+    fun updateThemeMode(value: Int) {
         themeMode = value
         sp.edit().putInt(KEY_THEME, value).apply()
     }
 
-    fun setSeed(value: Int) {
+    fun updateSeed(value: Int) {
         seed = value
         sp.edit().putInt(KEY_SEED, value).apply()
     }
 
-    fun setDynamicColor(value: Boolean) {
+    fun updateDynamicColor(value: Boolean) {
         dynamicColor = value
         sp.edit().putBoolean(KEY_DYNAMIC, value).apply()
     }
 
-    fun setExpressiveMotion(value: Boolean) {
+    fun updateExpressiveMotion(value: Boolean) {
         expressiveMotion = value
         sp.edit().putBoolean(KEY_MOTION, value).apply()
     }
 
-    fun setEInk(value: Boolean) {
+    fun updateEInk(value: Boolean) {
         eInk = value
         sp.edit().putBoolean(KEY_EINK, value).apply()
     }
 
-    fun setWebDarkOverride(value: Int) {
+    fun updateWebDarkOverride(value: Int) {
         webDarkOverride = value
         sp.edit().putInt(KEY_WEB_DARK, value).apply()
     }
 
-    fun setPurify(value: Boolean) {
+    fun updatePurify(value: Boolean) {
         purify = value
         sp.edit().putBoolean(KEY_PURIFY, value).apply()
     }
 
-    fun setKeepScreenOn(value: Boolean) {
+    fun updateKeepScreenOn(value: Boolean) {
         keepScreenOn = value
         sp.edit().putBoolean(KEY_KEEP_ON, value).apply()
     }

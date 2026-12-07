@@ -101,7 +101,7 @@ fun SettingsScreen(
                             selected = ThemeModeOpt.entries.firstOrNull { it.value == prefs.themeMode }
                                 ?: ThemeModeOpt.System,
                             label = { it.label },
-                            onSelect = { prefs.setThemeMode(it.value) },
+                            onSelect = { prefs.updateThemeMode(it.value) },
                         )
                         Spacer(Modifier.height(6.dp))
                         SwitchRow(
@@ -113,7 +113,7 @@ fun SettingsScreen(
                                 "需要 Android 12 及以上"
                             },
                             checked = prefs.dynamicColor,
-                            onCheckedChange = prefs::setDynamicColor,
+                            onCheckedChange = prefs::updateDynamicColor,
                             enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                         )
                     }
@@ -153,7 +153,7 @@ fun SettingsScreen(
                                                 )
                                             },
                                         )
-                                        .clickable { prefs.setSeed(index) },
+                                        .clickable { prefs.updateSeed(index) },
                                 )
                             }
                         }
@@ -169,7 +169,7 @@ fun SettingsScreen(
                         title = "强调动效",
                         subtitle = "更活泼的弹簧、形状与颜色过渡",
                         checked = prefs.expressiveMotion,
-                        onCheckedChange = prefs::setExpressiveMotion,
+                        onCheckedChange = prefs::updateExpressiveMotion,
                     )
                 }
             }
@@ -183,21 +183,21 @@ fun SettingsScreen(
                             title = "墨水屏模式",
                             subtitle = "全局黑白配色，关闭彩色与渐变",
                             checked = prefs.eInk,
-                            onCheckedChange = prefs::setEInk,
+                            onCheckedChange = prefs::updateEInk,
                         )
                         SwitchRow(
                             icon = Icons.Rounded.DarkMode,
                             title = "阅读页净化",
                             subtitle = "隐藏网页里的「打开 APP」推广条",
                             checked = prefs.purify,
-                            onCheckedChange = prefs::setPurify,
+                            onCheckedChange = prefs::updatePurify,
                         )
                         SwitchRow(
                             icon = Icons.Rounded.StayCurrentPortrait,
                             title = "阅读时常亮",
                             subtitle = "进入章节页后屏幕不自动熄灭",
                             checked = prefs.keepScreenOn,
-                            onCheckedChange = prefs::setKeepScreenOn,
+                            onCheckedChange = prefs::updateKeepScreenOn,
                         )
                     }
                 }
@@ -217,7 +217,7 @@ fun SettingsScreen(
                             selected = WebNight.entries.firstOrNull { it.value == prefs.webDarkOverride }
                                 ?: WebNight.Follow,
                             label = { it.label },
-                            onSelect = { prefs.setWebDarkOverride(it.value) },
+                            onSelect = { prefs.updateWebDarkOverride(it.value) },
                         )
                         Spacer(Modifier.height(4.dp))
                         SwitchRow(

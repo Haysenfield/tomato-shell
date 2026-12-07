@@ -142,7 +142,7 @@ fun ReaderOverlay(
                 ) {
                     Icon(Icons.Rounded.ArrowBack, contentDescription = "上一页")
                 }
-                IconButton(onClick = { prefs.setWebDarkOverride(if (session.darkWeb) 0 else 1) }) {
+                IconButton(onClick = { prefs.updateWebDarkOverride(if (session.darkWeb) 0 else 1) }) {
                     Icon(
                         Icons.Rounded.DarkMode,
                         contentDescription = "网页夜间",
@@ -153,7 +153,7 @@ fun ReaderOverlay(
                         },
                     )
                 }
-                IconButton(onClick = { prefs.setEInk(!prefs.eInk) }) {
+                IconButton(onClick = { prefs.updateEInk(!prefs.eInk) }) {
                     Icon(
                         Icons.Rounded.InvertColors,
                         contentDescription = "墨水屏",
@@ -240,28 +240,28 @@ fun ReaderOverlay(
                     title = "网页夜间",
                     subtitle = "让章节页使用深色渲染",
                     checked = session.darkWeb,
-                    onCheckedChange = { prefs.setWebDarkOverride(if (it) 1 else 0) },
+                    onCheckedChange = { prefs.updateWebDarkOverride(if (it) 1 else 0) },
                 )
                 SwitchRow(
                     icon = Icons.Rounded.InvertColors,
                     title = "墨水屏",
                     subtitle = "全局去色，减少彩色刷新",
                     checked = prefs.eInk,
-                    onCheckedChange = prefs::setEInk,
+                    onCheckedChange = prefs::updateEInk,
                 )
                 SwitchRow(
                     icon = Icons.Rounded.StayCurrentPortrait,
                     title = "常亮",
                     subtitle = "阅读时不自动熄屏",
                     checked = prefs.keepScreenOn,
-                    onCheckedChange = prefs::setKeepScreenOn,
+                    onCheckedChange = prefs::updateKeepScreenOn,
                 )
                 SwitchRow(
                     icon = Icons.Rounded.Tune,
                     title = "净化阅读",
                     subtitle = "隐藏底部「打开 APP」横幅",
                     checked = prefs.purify,
-                    onCheckedChange = prefs::setPurify,
+                    onCheckedChange = prefs::updatePurify,
                 )
                 Spacer(Modifier.height(10.dp))
                 if (session.currentBookId != null) {
