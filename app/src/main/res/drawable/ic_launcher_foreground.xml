@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 番茄果肉 -->
+    <path
+        android:fillColor="#E5484D"
+        android:pathData="M54,34 C67.8,34 79,45.2 79,59 C79,72.8 67.8,84 54,84 C40.2,84 29,72.8 29,59 C29,45.2 40.2,34 54,34 Z" />
+    <!-- 高光 -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M42,46 C46,40 53,38 59,39 C50,42 45,48 44,56 C41,53.5 40.5,49.5 42,46 Z" />
+    <!-- 果蒂与叶片 -->
+    <path
+        android:fillColor="#2E7D5B"
+        android:pathData="M54,34 L54,26 C54,23.8 55.8,22 58,22 L60,22 C60,27 57.5,31.5 54,34 Z" />
+    <path
+        android:fillColor="#3C9C72"
+        android:pathData="M55,30 C59,22 68,19 75,21 C72,29 64,33 55,30 Z" />
+    <path
+        android:fillColor="#3C9C72"
+        android:pathData="M53,30 C49,22 40,19 33,21 C36,29 44,33 53,30 Z" />
+</vector>
