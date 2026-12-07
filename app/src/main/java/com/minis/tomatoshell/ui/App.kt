@@ -55,6 +55,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.minis.tomatoshell.data.AppPrefs
 import com.minis.tomatoshell.data.ShelfStore
+import com.minis.tomatoshell.ui.screens.AccountScreen
 import com.minis.tomatoshell.ui.screens.SearchScreen
 import com.minis.tomatoshell.ui.screens.SettingsScreen
 import com.minis.tomatoshell.ui.screens.ShelfScreen
@@ -82,11 +83,13 @@ fun TomatoShellApp(
     val context = LocalContext.current
     val storeSession = remember { WebSession(context) }
     val searchSession = remember { WebSession(context) }
+    val accountSession = remember { WebSession(context) }
 
     var tab by rememberSaveable { mutableStateOf(1) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var toolbarVisible by remember { mutableStateOf(true) }
     var showUrlDialog by remember { mutableStateOf(false) }
+    var showAccount by remember { mutableStateOf(false) }
     var urlDraft by remember { mutableStateOf("") }
     var urlError by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -140,9 +143,10 @@ fun TomatoShellApp(
         else -> dark
     }
 
-    LaunchedEffect(webDark, prefs.eInk, prefs.purify, storeSession, searchSession) {
+    LaunchedEffect(webDark, prefs.eInk, prefs.purify, storeSession, searchSession, accountSession) {
         storeSession.setModes(webDark, prefs.eInk, prefs.purify)
         searchSession.setModes(webDark, prefs.eInk, prefs.purify)
+        accountSession.setModes(webDark, prefs.eInk, prefs.purify)
     }
 
     LaunchedEffect(readerMode) {
@@ -222,9 +226,10 @@ fun TomatoShellApp(
     }
 
     BackHandler(
-        enabled = readerMode || tab != 1 || webCanGoBack,
+        enabled = showAccount || readerMode || tab != 1 || webCanGoBack,
     ) {
         when {
+            showAccount -> showAccount = false
             readerMode && activeSession?.goBack() == true -> Unit
             tab != 1 -> tab = 1
             tab == 1 && storeSession.goBack() -> Unit
@@ -237,9 +242,11 @@ fun TomatoShellApp(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            if (!readerMode) {
+            if (!readerMode && !showAccount) {
                 NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    // 和页面同一个底色，避免内容与底栏之间露出一条近白色的缝
+                    containerColor = MaterialTheme.colorScheme.background,
+                    tonalElevation = 0.dp,
                 ) {
                     navItems.forEachIndexed { index, item ->
                         NavigationBarItem(
@@ -294,6 +301,7 @@ fun TomatoShellApp(
 
                     else -> SettingsScreen(
                         prefs = prefs,
+                        onOpenAccount = { showAccount = true },
                         onClearWebData = {
                             CookieManager.getInstance().removeAllCookies(null)
                             CookieManager.getInstance().flush()
@@ -310,6 +318,16 @@ fun TomatoShellApp(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
+            }
+
+            if (showAccount) {
+                AccountScreen(
+                    session = accountSession,
+                    shelf = shelf,
+                    onClose = { showAccount = false },
+                    onMessage = { message = it },
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
 
             if (readerMode && activeSession != null) {

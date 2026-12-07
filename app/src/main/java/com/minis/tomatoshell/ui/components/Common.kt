@@ -32,9 +32,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -167,6 +167,7 @@ fun <T> SegmentedPills(
     label: (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    icon: ((T) -> ImageVector)? = null,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -199,10 +200,18 @@ fun <T> SegmentedPills(
                 contentColor = content,
                 modifier = Modifier.weight(1f),
             ) {
-                Box(
-                    modifier = Modifier.padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center,
+                Column(
+                    modifier = Modifier.padding(vertical = if (icon == null) 12.dp else 9.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+                    if (icon != null) {
+                        Icon(
+                            imageVector = icon(option),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(Modifier.height(4.dp))
+                    }
                     Text(
                         text = label(option),
                         style = MaterialTheme.typography.labelLarge,

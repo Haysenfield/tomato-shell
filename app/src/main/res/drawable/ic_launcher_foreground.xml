@@ -4,22 +4,23 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 番茄果肉 -->
+    <!-- 果肉：中心留足自适应图标安全区，避免被圆形遮罩切到 -->
     <path
         android:fillColor="#E5484D"
-        android:pathData="M54,34 C67.8,34 79,45.2 79,59 C79,72.8 67.8,84 54,84 C40.2,84 29,72.8 29,59 C29,45.2 40.2,34 54,34 Z" />
+        android:pathData="M54,41a19,19 0 1,0 0.1,0z" />
     <!-- 高光 -->
     <path
-        android:fillColor="#33FFFFFF"
-        android:pathData="M42,46 C46,40 53,38 59,39 C50,42 45,48 44,56 C41,53.5 40.5,49.5 42,46 Z" />
-    <!-- 果蒂与叶片 -->
+        android:fillColor="#40FFFFFF"
+        android:pathData="M46,51c1.6,-4.4 5.2,-7 9.4,-7.4 -6,2.2 -8.8,6.2 -9.6,11.2 -1.7,-1.2 -1.6,-2.4 0.2,-3.8z" />
+    <!-- 果蒂 -->
     <path
         android:fillColor="#2E7D5B"
-        android:pathData="M54,34 L54,26 C54,23.8 55.8,22 58,22 L60,22 C60,27 57.5,31.5 54,34 Z" />
+        android:pathData="M54,42 L54,34 C54,32.6 55,31.5 56.4,31.5 L57.4,31.5 C57.4,35.6 56.2,39.2 54,42 Z" />
+    <!-- 叶片 -->
     <path
         android:fillColor="#3C9C72"
-        android:pathData="M55,30 C59,22 68,19 75,21 C72,29 64,33 55,30 Z" />
+        android:pathData="M55.2,37.4 C59,30.4 66,27.6 71.4,29.6 C68.4,36.2 62,39.4 55.2,37.4 Z" />
     <path
-        android:fillColor="#3C9C72"
-        android:pathData="M53,30 C49,22 40,19 33,21 C36,29 44,33 53,30 Z" />
+        android:fillColor="#2E7D5B"
+        android:pathData="M52.8,37.4 C49,30.4 42,27.6 36.6,29.6 C39.6,36.2 46,39.4 52.8,37.4 Z" />
 </vector>

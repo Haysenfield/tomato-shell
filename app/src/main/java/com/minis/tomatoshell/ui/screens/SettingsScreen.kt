@@ -18,7 +18,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.BrightnessAuto
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.InvertColors
 import androidx.compose.material.icons.rounded.Palette
@@ -31,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -69,6 +74,7 @@ private enum class ThemeModeOpt(val value: Int, val label: String) {
 fun SettingsScreen(
     prefs: AppPrefs,
     onClearWebData: () -> Unit,
+    onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var confirmClear by remember { mutableStateOf(false) }
@@ -102,6 +108,13 @@ fun SettingsScreen(
                                 ?: ThemeModeOpt.System,
                             label = { it.label },
                             onSelect = { prefs.updateThemeMode(it.value) },
+                            icon = { option ->
+                                when (option) {
+                                    ThemeModeOpt.System -> Icons.Rounded.BrightnessAuto
+                                    ThemeModeOpt.Light -> Icons.Rounded.LightMode
+                                    ThemeModeOpt.Dark -> Icons.Rounded.DarkMode
+                                }
+                            },
                         )
                         Spacer(Modifier.height(6.dp))
                         SwitchRow(
@@ -218,6 +231,13 @@ fun SettingsScreen(
                                 ?: WebNight.Follow,
                             label = { it.label },
                             onSelect = { prefs.updateWebDarkOverride(it.value) },
+                            icon = { option ->
+                                when (option) {
+                                    WebNight.Follow -> Icons.Rounded.BrightnessAuto
+                                    WebNight.AlwaysLight -> Icons.Rounded.LightMode
+                                    WebNight.AlwaysDark -> Icons.Rounded.DarkMode
+                                }
+                            },
                         )
                         Spacer(Modifier.height(4.dp))
                         SwitchRow(
@@ -226,6 +246,49 @@ fun SettingsScreen(
                             subtitle = "退出登录、清空缓存，书架记录保留",
                             checked = false,
                             onCheckedChange = { confirmClear = true },
+                        )
+                    }
+                }
+            }
+
+            item(key = "account") {
+                SectionTitle("账号")
+                SectionCard {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(22.dp))
+                            .clickable(onClick = onOpenAccount)
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            modifier = Modifier.size(42.dp),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    Icons.Rounded.AccountCircle,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(21.dp),
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.size(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("登录 / 书架同步", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "用番茄账号登录，把网页书架导入本地",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Icon(
+                            Icons.Rounded.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.outline,
                         )
                     }
                 }
