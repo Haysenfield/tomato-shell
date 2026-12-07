@@ -56,23 +56,29 @@
 
 ## 构建
 
-要求：JDK 17、Android SDK 36（compileSdk 36 / minSdk 26）。
+要求：JDK 17、Android SDK 37（compileSdk 37 / minSdk 26）。
 
 ```bash
 ./gradlew :app:assembleDebug
 # 产物 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-用 Android Studio 打开根目录直接运行也可以。Gradle 8.14.3 + AGP 8.13.2 + Kotlin 2.3.21 + Compose BOM 2026.12.00（material3 1.5.0）。
+用 Android Studio 打开根目录直接运行也可以。Gradle 9.3.1 + AGP 9.1.0 + Kotlin 2.3.21 + Compose BOM 2026.12.00（material3 1.5.0），compileSdk 37。
+
+> AGP 9 默认启用内置 Kotlin 与新 DSL，本项目仍在 `gradle.properties` 里用
+> `android.builtInKotlin=false` / `android.newDsl=false` 保持原有 `kotlin-android` 插件与 DSL。
 
 ### 云端编译（GitHub Actions）
 
-仓库自带 `.github/workflows/build.yml`：push 到 `main` 或手动 `Run workflow` 即编译，
-产物在 Actions 运行页底部的 **Artifacts → tomato-shell-debug**（`app-debug.apk`，debug 签名，可直接安装）。
-不需要本机装 Android SDK。
+仓库自带 `.github/workflows/build.yml`：push 到 `main` 或手动 `Run workflow` 会编译并上传 artifact；
+**push `v*` tag 会额外创建 Release 并附上 APK**（公开可下载，不需要登录）。
 
-> 本沙箱没有 Android SDK/JVM 可用，项目**尚未在真机或 CI 上编译过**。
-> 代码按 material3 1.5.0 的公开签名逐个核对过，但首次 CI 仍可能需要修几处编译错误。
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+> 当前状态：`v1.0.0` 已通过 CI 编译，产物见 [Releases](https://github.com/Haysenfield/tomato-shell/releases)。
+> 尚未在真机上做过交互验证。
 
 ---
 
