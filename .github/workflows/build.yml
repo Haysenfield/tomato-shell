@@ -26,17 +26,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Accept licenses and install platform
+      # ubuntu-latest 自带 Android SDK/ANDROID_HOME，只需要补平台和接受协议
+      - name: Prepare Android SDK
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-36" > /dev/null 2>&1 || true
-          sdkmanager --list_installed | head -30 || true
+          sdkmanager "platforms;android-36" "platform-tools" > /dev/null 2>&1 || true
+          sdkmanager --list_installed | head -40 || true
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
