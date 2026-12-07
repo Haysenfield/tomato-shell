@@ -49,6 +49,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.minis.tomatoshell.data.AppPrefs
+import com.minis.tomatoshell.ui.components.FanqieWebHost
 import com.minis.tomatoshell.ui.components.TomatoMark
 import com.minis.tomatoshell.web.Fanqie
 import com.minis.tomatoshell.web.WebSession
@@ -203,5 +204,21 @@ fun SearchScreen(
                 WebPane(session = session, onTap = onTapWeb)
             }
         }
+    }
+}
+
+/** 搜索页的网页容器。 */
+@Composable
+private fun WebPane(
+    session: WebSession,
+    modifier: Modifier = Modifier,
+    onTap: (() -> Unit)? = null,
+) {
+    Column(modifier = modifier.fillMaxSize()) {
+        FanqieWebHost(
+            session = session,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            onTap = onTap,
+        )
     }
 }

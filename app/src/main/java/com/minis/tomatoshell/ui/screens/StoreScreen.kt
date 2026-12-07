@@ -140,7 +140,7 @@ fun StoreScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun NativeStore(
     feed: HomeFeed?,
