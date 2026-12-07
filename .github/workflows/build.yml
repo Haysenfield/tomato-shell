@@ -35,7 +35,7 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-36" "platform-tools" > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools" > /dev/null 2>&1 || true
           sdkmanager --list_installed | head -40 || true
 
       - name: Make gradlew executable

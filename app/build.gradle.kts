@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.minis.tomatoshell"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.minis.tomatoshell"
